@@ -10,5 +10,6 @@ RUN .venv/bin/pip install .
 FROM python:3.11-slim
 WORKDIR /app
 COPY --from=builder /app/.venv .venv/
-COPY . .
-CMD ["/app/.venv/bin/streamlit", "run", "main.py"]
+COPY Home.py Home.py
+COPY pages pages
+CMD ["/app/.venv/bin/streamlit", "run", "Home.py"]

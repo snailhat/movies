@@ -25,6 +25,11 @@ def get_credits(movie_id):
     return response.json()
 
 
+st.set_page_config(
+    page_title="Compare",
+    page_icon="🐌",
+)
+
 st.title("Compare Movie Cast and Crew")
 col1, col2 = st.columns(2)
 

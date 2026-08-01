@@ -6,7 +6,7 @@ A app for looking up movie details
 ## quickstart
 ```
 # Local
-uv run streamlit run main.py
+uv run streamlit run Home.py
 
 # Deploy
 fly deploy
