@@ -10,6 +10,6 @@ describe("App", () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { level: 1, name: /movies/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /movies/i })).toBeDefined();
   });
 });
