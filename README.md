@@ -3,7 +3,7 @@
 
 [movies.snailhat.com](https://movies.snailhat.com/)
 
-A app for looking up movie details
+Collection of tools for answering questions about movies and TV shows.
 
 ## quickstart
 ```
