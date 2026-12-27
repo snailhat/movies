@@ -1,3 +1,4 @@
+import ArrowBack from "@mui/icons-material/ArrowBack";
 import {
   Alert,
   Box,
@@ -6,6 +7,7 @@ import {
   Container,
   FormControl,
   FormLabel,
+  IconButton,
   List,
   ListItem,
   ListItemText,
@@ -19,6 +21,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   type CreditsResponse,
   getCredits,
@@ -53,6 +56,7 @@ export default function Compare() {
   const [creditsByKey, setCreditsByKey] = useState<Map<string, CreditsResponse>>(new Map());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const setKind = (index: number, kind: TitleKind) => {
     const key = titles[index].key;
@@ -209,13 +213,19 @@ export default function Compare() {
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ my: 4 }}>
-        <Typography variant="h2" component="h2" gutterBottom>
-          Compare Cast and Crew
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Find cast and crew that appear in two or more movies or TV shows.
-        </Typography>
+      <Box sx={{ display: "flex", alignItems: "center", mb: 4 }}>
+        <IconButton size="small" onClick={() => navigate("/")} aria-label="Back to home">
+          <ArrowBack />
+        </IconButton>
+        <Box sx={{ flex: 1, textAlign: "center" }}>
+          <Typography variant="h2" component="h2" gutterBottom>
+            Compare Cast and Crew
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Find cast and crew that appear in two or more movies or TV shows.
+          </Typography>
+        </Box>
+        <Box sx={{ width: 40 }} />
       </Box>
 
       {error && (

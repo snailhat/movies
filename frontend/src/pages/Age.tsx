@@ -1,3 +1,4 @@
+import ArrowBack from "@mui/icons-material/ArrowBack";
 import {
   Alert,
   Avatar,
@@ -6,6 +7,7 @@ import {
   Container,
   FormControl,
   FormLabel,
+  IconButton,
   List,
   ListItem,
   ListItemAvatar,
@@ -18,6 +20,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   type AgesResponse,
   getMovieAges,
@@ -38,6 +41,7 @@ export default function Age() {
   const [ages, setAges] = useState<AgesResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const clearSelection = () => {
     setSelected(null);
@@ -130,13 +134,19 @@ export default function Age() {
 
   return (
     <Container maxWidth="md">
-      <Box sx={{ my: 4 }}>
-        <Typography variant="h2" component="h2" gutterBottom>
-          Age Calculator
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Calculate how old the cast and crew were when a movie or TV show was released.
-        </Typography>
+      <Box sx={{ display: "flex", alignItems: "center", mb: 4 }}>
+        <IconButton size="small" onClick={() => navigate("/")} aria-label="Back to home">
+          <ArrowBack />
+        </IconButton>
+        <Box sx={{ flex: 1, textAlign: "center" }}>
+          <Typography variant="h2" component="h2" gutterBottom>
+            Age Calculator
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Calculate how old the cast and crew were when a movie or TV show was released.
+          </Typography>
+        </Box>
+        <Box sx={{ width: 40 }} />
       </Box>
 
       {error && (
