@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+Dockerfile
+fly.toml
+test_main.py
