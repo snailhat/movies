@@ -1,4 +1,5 @@
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Container, Link, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 
 export default function Home() {
   return (
@@ -23,8 +24,20 @@ export default function Home() {
               alignItems: "flex-start",
             }}
           >
-            <Typography variant="subtitle2">• How old were they?</Typography>
-            <Typography variant="subtitle2">• Compare Movie Cast and Crew</Typography>
+            <Link
+              component={RouterLink}
+              to="/age"
+              sx={{ textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
+            >
+              <Typography variant="subtitle2">• How old were they?</Typography>
+            </Link>
+            <Link
+              component={RouterLink}
+              to="/compare"
+              sx={{ textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
+            >
+              <Typography variant="subtitle2">• Compare Movie Cast and Crew</Typography>
+            </Link>
           </Box>
         </Box>
       </Box>

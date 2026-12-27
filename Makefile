@@ -20,11 +20,10 @@ dev-frontend:
 build-frontend:
 	cd frontend && bun run build
 
-# Combined
-lint: lint-backend lint-frontend
-
 dev:
 	@echo "Starting backend on :8080 and frontend on :3000..."
 	@cd backend && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8080 & \
 	  cd ../frontend && bun run dev
 
+# Combined
+lint: lint-backend lint-frontend
