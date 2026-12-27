@@ -1,5 +1,19 @@
-import { Box, Container, Link, Typography } from "@mui/material";
+import { Box, Card, CardContent, Container, Link, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+
+const tools = [
+  {
+    to: "/age",
+    name: "Age Calculator",
+    description:
+      "Calculate how old the cast and crew were when a movie or TV show was released or first aired.",
+  },
+  {
+    to: "/compare",
+    name: "Compare Cast and Crew",
+    description: "Find cast and crew members that appear in two or more movies or TV shows.",
+  },
+];
 
 export default function Home() {
   return (
@@ -20,24 +34,29 @@ export default function Home() {
               mt: 2,
               display: "flex",
               flexDirection: "column",
-              gap: 1,
-              alignItems: "flex-start",
+              gap: 2,
+              alignItems: "center",
             }}
           >
-            <Link
-              component={RouterLink}
-              to="/age"
-              sx={{ textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-            >
-              <Typography variant="subtitle2">• How old were they?</Typography>
-            </Link>
-            <Link
-              component={RouterLink}
-              to="/compare"
-              sx={{ textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-            >
-              <Typography variant="subtitle2">• Compare Movie Cast and Crew</Typography>
-            </Link>
+            {tools.map((tool) => (
+              <Link
+                key={tool.to}
+                component={RouterLink}
+                to={tool.to}
+                sx={{ textDecoration: "none", width: { xs: "100%", sm: 320 } }}
+              >
+                <Card elevation={1}>
+                  <CardContent>
+                    <Typography variant="subtitle2" component="h3" gutterBottom>
+                      {tool.name}
+                    </Typography>
+                    <Typography variant="body1" color="text.secondary">
+                      {tool.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </Box>
         </Box>
       </Box>

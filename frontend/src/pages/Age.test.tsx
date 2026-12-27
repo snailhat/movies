@@ -58,7 +58,7 @@ describe("Age", () => {
         <Age />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: /how old were they/i })).toBeDefined();
+    expect(screen.getByRole("heading", { level: 2, name: /age calculator/i })).toBeDefined();
   });
 
   it("searches for movies", async () => {

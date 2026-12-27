@@ -132,7 +132,7 @@ export default function Age() {
     <Container maxWidth="md">
       <Box sx={{ my: 4 }}>
         <Typography variant="h2" component="h2" gutterBottom>
-          How old were they?
+          Age Calculator
         </Typography>
         <Typography variant="body1" color="text.secondary">
           Calculate how old the cast and crew were when a movie or TV show was released.
