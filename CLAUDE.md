@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-`movies` is a collection of tools for answering questions about movies and TV shows (snailhat org, production), currently migrating from Streamlit to a React frontend + Python backend proxy.
+`movies` is a collection of tools for answering questions about movies and TV shows (snailhat org, production).
 
-**During migration (parallel run):**
-- **Old app**: Streamlit multi-page app at movies.snailhat.com, deployed on Fly.io as `movie-app-amber-glitter-2593` (region `lhr`). Python 3.11, uv, ruff.
-- **New app**: React frontend (TypeScript + bun + Vite + MUI) at movies.snailhat.com (GitHub Pages, DNS cutover pending) + Python FastAPI backend proxy at api.movies.snailhat.com (Fly.io), holding `TMDB_API_KEY` server-side.
+**Architecture:**
+- **Frontend**: React (TypeScript + bun + Vite + MUI) at movies.snailhat.com (GitHub Pages)
+- **Backend**: Python FastAPI proxy at api.movies.snailhat.com (Fly.io), holding `TMDB_API_KEY` server-side
 
 **License**: GPL-3.0.
 
@@ -63,13 +63,6 @@ CI on push runs lint + test for both frontend and backend. A deploy job runs on 
   - `frontend/biome.json` — formatter + linter (single toolchain).
   - `frontend/tsconfig.json` — strict TypeScript.
 
-**Old stack (still running during migration):**
-- `Home.py` — Streamlit entry point.
-- `pages/Age.py`, `pages/Compare.py` — Streamlit pages.
-- `pyproject.toml` + `uv.lock` — streamlit, pandas, requests, python-dotenv; dev: ruff.
-- `Dockerfile` — Streamlit Dockerfile (unchanged).
-- `fly.toml` — Streamlit Fly.io config (unchanged, port 8501).
-- `.github/workflows/main.yml` — CI (being extended for new stack).
 
 **DNS:**
 - `movies.snailhat.com` → currently Streamlit; will switch to React frontend (GitHub Pages) when ready.

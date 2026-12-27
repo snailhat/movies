@@ -1,4 +1,4 @@
-.PHONY: lint lint-backend lint-frontend local dev dev-backend dev-frontend build-frontend deploy deploy-backend
+.PHONY: lint lint-backend lint-frontend dev dev-backend dev-frontend build-frontend deploy-backend
 
 # Backend (FastAPI proxy)
 lint-backend:
@@ -28,9 +28,3 @@ dev:
 	@cd backend && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8080 & \
 	  cd ../frontend && bun run dev
 
-# Legacy Streamlit (still running during migration)
-local:
-	uv run streamlit run Home.py
-
-deploy:
-	fly deploy

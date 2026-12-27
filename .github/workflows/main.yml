@@ -31,20 +31,9 @@ jobs:
       - run: cd frontend && bunx tsc --noEmit
       - run: cd frontend && bun run test
 
-  # Legacy Streamlit lint (kept during parallel migration)
-  lint-streamlit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
-        with:
-          python-version-file: ".python-version"
-      - uses: astral-sh/setup-uv@v9.0.0
-      - run: make lint
-
   # Release + deploy (only on main)
   release-and-deploy:
-    needs: [lint-backend, lint-frontend, lint-streamlit]
+    needs: [lint-backend, lint-frontend]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
