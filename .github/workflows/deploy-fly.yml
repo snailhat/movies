@@ -1,0 +1,27 @@
+name: Deploy Fly.io
+
+# Thin consumer of treilly94/gh-actions/.github/workflows/deploy-fly.yml@main.
+# Checks out the released tag and runs flyctl deploy for the backend
+# (directory: backend). Requires the FLY_API_TOKEN repository secret
+# (create with `fly tokens create deploy`).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to deploy (manual runs only)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: treilly94/gh-actions/.github/workflows/deploy-fly.yml@main
+    with:
+      tag: ${{ github.event.inputs.tag || github.ref }}
+      directory: backend
+    secrets: inherit

@@ -33,7 +33,9 @@ def _fake_client(responses):
 
 @patch("main.httpx.AsyncClient")
 def test_search_tv(mock_client_class):
-    mock_client = _fake_client([_make_response({"page": 1, "results": [], "total_pages": 1, "total_results": 0})])
+    mock_client = _fake_client(
+        [_make_response({"page": 1, "results": [], "total_pages": 1, "total_results": 0})]
+    )
     mock_client_class.return_value = mock_client
 
     response = client.get("/api/search/tv?query=seinfeld")
@@ -59,7 +61,13 @@ def test_movie_ages(mock_client_class):
     person_director = {"id": 3, "name": "Director", "birthday": "1960-01-01", "profile_path": None}
 
     mock_client = _fake_client(
-        [_make_response(movie), _make_response(credits), _make_response(person_narrator), _make_response(person_other), _make_response(person_director)]
+        [
+            _make_response(movie),
+            _make_response(credits),
+            _make_response(person_narrator),
+            _make_response(person_other),
+            _make_response(person_director),
+        ]
     )
     mock_client_class.return_value = mock_client
 
@@ -76,7 +84,10 @@ def test_movie_ages(mock_client_class):
     assert cast["Narrator"]["birthday"] == "1969-02-11"
     assert cast["Narrator"]["age"] == 30
     assert cast["Other"]["age"] is None  # no birthday
-    assert [member["name"] for member in data["cast"]] == ["Narrator", "Other"]  # cast order preserved
+    assert [member["name"] for member in data["cast"]] == [
+        "Narrator",
+        "Other",
+    ]  # cast order preserved
 
     crew = {member["name"]: member for member in data["crew"]}
     assert crew["Director"]["job"] == "Director"

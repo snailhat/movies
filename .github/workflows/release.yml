@@ -1,0 +1,19 @@
+name: Release
+
+# Thin consumer of treilly94/gh-actions/.github/workflows/release.yml@main.
+# Runs release-please on push to main: creates a GitHub release and tag from
+# conventional commits (release-please opens its own release PR). The tag push
+# then triggers the deploy workflows.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    uses: treilly94/gh-actions/.github/workflows/release.yml@main

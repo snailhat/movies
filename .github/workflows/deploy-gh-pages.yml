@@ -1,0 +1,28 @@
+name: Deploy GitHub Pages
+
+# Thin consumer of treilly94/gh-actions/.github/workflows/deploy-gh-pages.yml@main.
+# Checks out the released tag, builds the frontend (directory: frontend) and
+# deploys dist/ to GitHub Pages. Triggered by the tag push release-please
+# creates on merge to main (runs manually via workflow_dispatch input too).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to deploy (manual runs only)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: treilly94/gh-actions/.github/workflows/deploy-gh-pages.yml@main
+    with:
+      tag: ${{ github.event.inputs.tag || github.ref }}
+      directory: frontend

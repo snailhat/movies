@@ -36,7 +36,12 @@ Frontend tests: `bun run test` (in `frontend/`).
 To run a single backend test: `uv run pytest test_main.py::test_health`.
 To run a single frontend test: `bun run test src/App.test.tsx`.
 
-CI on push runs lint + test for both frontend and backend. A deploy job runs on main after checks pass.
+CI uses thin wrappers of the treilly94/gh-actions reusable workflows (`.github/workflows/`):
+- `pr-checks.yml` — on PR: backend (ruff + pytest + mypy via `uv`, `directory: backend`) and frontend (biome + vitest + tsc + bun audit via `bun`, `directory: frontend`) run in parallel.
+- `release.yml` — on push to `main`: release-please creates a GitHub release + tag from conventional commits.
+- `deploy-gh-pages.yml` / `deploy-fly.yml` — on tag push `v*`: deploy frontend to GitHub Pages and backend to Fly.io respectively.
+
+Manual repo setup required: enable "Allow GitHub Actions to create and approve pull requests" (Actions → General → Workflow permissions), set GitHub Pages source to GitHub Actions, and add the `FLY_API_TOKEN` repository secret (`fly tokens create deploy`).
 
 ## Architecture
 
