@@ -1,0 +1,25 @@
+name: PR Checks
+
+# Thin consumers of the treilly94/gh-actions reusable workflows.
+# Backend (Python, backend/): ruff check/format, pytest, mypy
+# Frontend (TypeScript/bun, frontend/): biome, vitest, tsc, bun audit
+#
+# Each reusable workflow runs its own checks as parallel jobs.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    uses: treilly94/gh-actions/.github/workflows/pr-check-python.yml@main
+    with:
+      directory: backend
+
+  frontend:
+    uses: treilly94/gh-actions/.github/workflows/pr-check-typescript.yml@main
+    with:
+      directory: frontend
